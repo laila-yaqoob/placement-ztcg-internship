@@ -1,0 +1,13 @@
+title = "Security repo gitleaks config"
+
+# Keep all built-in Gitleaks rules
+[extend]
+useDefault = true
+
+# Narrow allowlist: only placeholder lines inside .env.example
+[allowlist]
+description = "Placeholders in .env.example only"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^\.env\.example$''']
+regexes = ['''=\s*(changeme|<[a-z_]+>)\s*$''']

@@ -1,27 +1,19 @@
 # Security Policy
 
-## Supported Versions
+## Reporting a vulnerability
+Use GitHub's private vulnerability reporting (Security tab > Report a vulnerability).
+Do not open a public issue. We aim to acknowledge reports within 3 working days.
 
-This repository is maintained as part of a Cloud Security and DevSecOps Internship project.
+## Secret hygiene
+- Secrets live in `.env` (git-ignored) or GitHub Actions secrets, never in code.
+- Gitleaks runs at pre-commit; Gitleaks and TruffleHog run in CI on every push and PR.
+- Allowlist entries must be narrow (specific file and pattern) and reviewed.
 
-## Reporting a Vulnerability
+## If a secret leaks
+1. Revoke and rotate it immediately.
+2. Check access logs for misuse.
+3. Remove it from git history (`git filter-repo`) and force-push.
+4. Record the incident and the fix.
 
-If you discover a security vulnerability, please report it responsibly.
-
-Please include:
-- Description of the vulnerability
-- Steps to reproduce the issue
-- Potential security impact
-- Suggested mitigation, if available
-
-## Security Best Practices
-
-- Never commit passwords, API keys, or access tokens.
-- Use environment variables for sensitive information.
-- Keep dependencies updated.
-- Review code before committing changes.
-- Follow the principle of least privilege.
-
-## Responsible Disclosure
-
-Please do not publicly disclose vulnerabilities before they have been reviewed and addressed.
+## Branch protection
+Protect `main`: require pull requests, passing secret-scan checks and signed commits.
